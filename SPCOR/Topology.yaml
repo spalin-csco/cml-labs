@@ -1,0 +1,1433 @@
+annotations: []
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |-
+          !! IOS XR Configuration 6.1.2
+          !! Last configuration change at Sat May  4 14:47:11 2024 by student
+          !
+          hostname PE1
+          telnet vrf default ipv4 server max-servers 10
+          cdp
+          ntp
+           interface GigabitEthernet0/0/0/0
+           !
+           interface GigabitEthernet0/0/0/1
+            disable
+           !
+           interface GigabitEthernet0/0/0/2
+            disable
+           !
+           master 1
+          !
+          interface Loopback0
+           no shutdown
+           description Used to derive IS-IS NET
+           ipv4 address 10.1.1.1 255.255.255.255
+           ipv6 address 2001:100b:ac::1:1:1/128
+          !
+          interface Loopback10
+           no shutdown
+           ipv4 address 10.1.100.1 255.255.255.255
+          !
+          interface MgmtEth0/0/CPU0/0
+           no shutdown
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           no shutdown
+           cdp
+           ipv4 address 192.168.101.10 255.255.255.0
+           ipv6 address 2001:cc1e:101::1a/64
+          !
+          interface GigabitEthernet0/0/0/1
+           no shutdown
+           ipv4 address 192.168.112.10 255.255.255.0
+           ipv6 address 2001:cc1e:112::1a/64
+          !
+          interface GigabitEthernet0/0/0/2
+           no shutdown
+           ipv4 address 192.168.11.10 255.255.255.0
+           ipv6 address 2001:cc1e:11::1a/64
+          !
+          interface GigabitEthernet0/0/0/3
+           no shutdown
+           ipv4 address 192.168.12.10 255.255.255.0
+           ipv6 address 2001:cc1e:12::1a/64
+          !
+          ipsla
+           operation 123
+            type icmp echo
+             destination address 10.1.10.1
+             frequency 30
+            !
+           !
+           schedule operation 123
+            start-time now
+            life forever
+           !
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: 1
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: PE1
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 3072
+    tags: []
+    x: 80
+    y: -80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet0/0/0/5
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: GigabitEthernet0/0/0/6
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |-
+          !! IOS XR Configuration 6.1.2
+          !! Last configuration change at Sat May  4 14:48:40 2024 by student
+          !
+          hostname PE2
+          telnet vrf default ipv4 server max-servers 10
+          interface Loopback0
+           no shutdown
+           ipv4 address 10.2.1.1 255.255.255.255
+           ipv6 address 2001:100b:ac::2:1:1/128
+          !
+          interface MgmtEth0/0/CPU0/0
+           no shutdown
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           no shutdown
+           ipv4 address 192.168.102.20 255.255.255.0
+           ipv6 address 2001:cc1e:102::2a/64
+          !
+          interface GigabitEthernet0/0/0/1
+           no shutdown
+           ipv4 address 192.168.112.20 255.255.255.0
+           ipv6 address 2001:cc1e:112::2a/64
+          !
+          interface GigabitEthernet0/0/0/2
+           no shutdown
+           ipv4 address 192.168.21.20 255.255.255.0
+           ipv6 address 2001:cc1e:21::2a/64
+          !
+          interface GigabitEthernet0/0/0/3
+           no shutdown
+           ipv4 address 192.168.22.20 255.255.255.0
+           ipv6 address 2001:cc1e:22::2a/64
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: PE2
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 3072
+    tags: []
+    x: 80
+    y: 160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet0/0/0/5
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: GigabitEthernet0/0/0/6
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |2-
+
+          Fri Jun 14 10:34:35.970 UTC
+          !! Building configuration...
+          !! IOS XR Configuration 7.11.1
+          !! Last configuration change at Fri Jun 14 10:34:35 2024 by cisco
+          !
+          hostname P1
+          logging console disable
+          username cisco
+           group root-lr
+           group cisco-support
+           password 7 104D000A0618
+          !
+          username admin
+           group root-lr
+           group cisco-support
+           password 7 045802150C2E
+          !
+          username lab
+           group root-lr
+           group cisco-support
+           password 7 121A0C041104
+          !
+          line console
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          line default
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+
+           !
+
+           !
+          !
+          interface Loopback0
+           ipv4 address 10.0.1.1 255.255.255.255
+           ipv6 address 2001:100b:ac::1:1/128
+          !
+          interface MgmtEth0/RP0/CPU0/0
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           cdp
+           ipv4 address 192.168.11.1 255.255.255.0
+           ipv6 address 2001:cc1e:11::1/64
+          !
+          interface GigabitEthernet0/0/0/1
+           cdp
+           ipv4 address 192.168.21.1 255.255.255.0
+           ipv6 address 2001:cc1e:21::1/64
+          !
+          interface GigabitEthernet0/0/0/2
+           cdp
+           ipv4 address 192.168.1.1 255.255.255.0
+           ipv6 address 2001:cc1e:1::1/64
+          !
+          interface GigabitEthernet0/0/0/3
+           cdp
+           ipv4 address 192.168.2.1 255.255.255.0
+           ipv6 address 2001:cc1e:2::1/64
+          !
+          interface GigabitEthernet0/0/0/4
+           cdp
+           ipv4 address 192.168.3.1 255.255.255.0
+           ipv6 address 2001:cc1e:3::1/64
+          !
+          interface preconfigure MgmtEth0/0/CPU0/0
+           shutdown
+          !
+
+          !
+          telnet vrf default ipv4 server max-servers 10
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: P1
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 3072
+    tags: []
+    x: 320
+    y: -80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |-
+          !! IOS XR Configuration 6.1.2
+          !! Last configuration change at Sat May  4 14:51:40 2024 by student
+          !
+          hostname P2
+          telnet vrf default ipv4 server max-servers 10
+          interface Loopback0
+           no shutdown
+           ipv4 address 10.0.2.1 255.255.255.255
+           ipv6 address 2001:100b:ac::2:1/128
+          !
+          interface MgmtEth0/0/CPU0/0
+           no shutdown
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           no shutdown
+           ipv4 address 192.168.12.2 255.255.255.0
+           ipv6 address 2001:cc1e:12::2/64
+          !
+          interface GigabitEthernet0/0/0/1
+           no shutdown
+           ipv4 address 192.168.22.2 255.255.255.0
+           ipv6 address 2001:cc1e:22::2/64
+          !
+          interface GigabitEthernet0/0/0/2
+           no shutdown
+           ipv4 address 192.168.1.2 255.255.255.0
+           ipv6 address 2001:cc1e:1::2/64
+          !
+          interface GigabitEthernet0/0/0/3
+           no shutdown
+           ipv4 address 192.168.2.2 255.255.255.0
+           ipv6 address 2001:cc1e:2::2/64
+          !
+          interface GigabitEthernet0/0/0/4
+           no shutdown
+           ipv4 address 192.168.4.2 255.255.255.0
+           ipv6 address 2001:cc1e:4::2/64
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: P2
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 3072
+    tags: []
+    x: 320
+    y: 160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |-
+          !! IOS XR Configuration 6.1.2
+          !! Last configuration change at Sat May  4 14:52:41 2024 by student
+          !
+          hostname RR
+          telnet vrf default ipv4 server max-servers 10
+          interface Loopback0
+           no shutdown
+           ipv4 address 10.0.3.1 255.255.255.255
+           ipv6 address 2001:100b:ac::3:1/128
+          !
+          interface MgmtEth0/0/CPU0/0
+           no shutdown
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           no shutdown
+           ipv4 address 192.168.3.3 255.255.255.0
+           ipv6 address 2001:cc1e:3::3/64
+          !
+          interface GigabitEthernet0/0/0/1
+           no shutdown
+           ipv4 address 192.168.4.3 255.255.255.0
+           ipv6 address 2001:cc1e:4::3/64
+          !
+          interface GigabitEthernet0/0/0/2
+           no shutdown
+           shutdown
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: RR
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 3072
+    tags: []
+    x: 440
+    y: 40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          !
+          ! Last configuration change at 14:52:29 UTC Sat May 4 2024
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname CE1
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          enable secret 9 $9$KFaXcFBXgH.I4v$o6cbHk6FliXlj1bjiBI.F7klnHZ7he4apEift3FvWQo
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           no shutdown
+           ip address 10.1.10.1 255.255.255.255
+           ipv6 address 2001:100B:AC::1:10:1/128
+          !
+          interface Loopback1
+           no shutdown
+           ip address 10.99.1.1 255.255.255.255
+           ipv6 address 2001:100B:AC::99:1:1/128
+          !
+          interface Loopback2
+           no shutdown
+           ip address 172.16.1.1 255.255.255.255
+           ipv6 address 2001:CAFE::1:1/128
+          !
+          interface GigabitEthernet0/0
+           no shutdown
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/1
+           no shutdown
+           ip address 192.168.102.12 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address 2001:CC1E:102::C/64
+          !
+          interface GigabitEthernet0/2
+           no shutdown
+           ip address 192.168.101.11 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address 2001:CC1E:101::B/64
+          !
+          interface GigabitEthernet0/3
+           no shutdown
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           password cisco
+           login
+           transport input telnet
+          !
+          no scheduler allocate
+          ntp server 10.1.1.1 source Loopback0
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: CE1
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -400
+    y: -80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          !
+          ! Last configuration change at 14:43:27 UTC Sat May 4 2024
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname CE2
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          enable secret 9 $9$FZ3wUnx9I1bx1f$IFzz/R3B0aODI01HvAfjlJ9oZ6uA.XTAr8P.rajQSj6
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           no shutdown
+           ip address 10.2.10.1 255.255.255.255
+           ipv6 address 2001:100B:AC::2:10:1/128
+          !
+          interface Loopback1
+           no shutdown
+           ip address 10.99.2.1 255.255.255.255
+           ipv6 address 2001:100B:AC::99:2:1/128
+          !
+          interface Loopback2
+           no shutdown
+           ip address 172.16.2.1 255.255.255.255
+           ipv6 address 2001:CAFE::2:1/128
+          !
+          interface GigabitEthernet0/0
+           no shutdown
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/1
+           no shutdown
+           ip address 192.168.101.12 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address 2001:CC1E:101::C/64
+          !
+          interface GigabitEthernet0/2
+           no shutdown
+           ip address 192.168.102.11 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address 2001:CC1E:102::B/64
+          !
+          interface GigabitEthernet0/3
+           no shutdown
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           password cisco
+           login
+           transport input telnet
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: CE2
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -400
+    y: 160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 2797 bytes
+          !
+          ! Last configuration change at 17:53:45 UTC Mon Dec 14 2026
+          !
+          version 15.2
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service compress-config
+          !
+          hostname SW1
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain-lookup
+          ip cef
+          no ipv6 cef
+          !
+          !
+          !
+          spanning-tree mode pvst
+          spanning-tree extend system-id
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           shutdown
+           negotiation auto
+          !
+          interface GigabitEthernet0/1
+           negotiation auto
+          !
+          interface GigabitEthernet0/2
+           negotiation auto
+          !
+          interface GigabitEthernet0/3
+           negotiation auto
+          !
+          ip forward-protocol nd
+          !
+          ip http server
+          ip http secure-server
+          !
+          ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          !
+          !
+          !
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CCC
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner incoming ^CCC
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner login ^CCC
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          !
+          line con 0
+           exec-timeout 0 0
+           password cisco
+           logging synchronous
+           login
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           password cisco
+           login
+           transport input telnet
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: SW1
+    node_definition: iosvl2
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -160
+    y: -80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          !
+          ! Last configuration change at 13:35:09 UTC Sat May 4 2024
+          !
+          version 15.2
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service compress-config
+          !
+          hostname SW2
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          !
+          no aaa new-model
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain-lookup
+          ip cef
+          no ipv6 cef
+          !
+          !
+          !
+          spanning-tree mode pvst
+          spanning-tree extend system-id
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           no shutdown
+           negotiation auto
+          !
+          interface GigabitEthernet0/1
+           no shutdown
+           negotiation auto
+          !
+          interface GigabitEthernet0/2
+           no shutdown
+           negotiation auto
+          !
+          interface GigabitEthernet0/3
+           no shutdown
+           negotiation auto
+          !
+          interface GigabitEthernet1/0
+           no shutdown
+           negotiation auto
+          !
+          interface GigabitEthernet1/1
+           no shutdown
+           negotiation auto
+          !
+          interface GigabitEthernet1/2
+           no shutdown
+           negotiation auto
+          !
+          interface GigabitEthernet1/3
+           no shutdown
+           negotiation auto
+          !
+          ip forward-protocol nd
+          !
+          ip http server
+          ip http secure-server
+          !
+          ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          !
+          !
+          !
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CC
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner incoming ^CC
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner login ^CC
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          !
+          line con 0
+           password cisco
+           logging synchronous
+           login
+          line aux 0
+          line vty 0 4
+           password cisco
+           login
+           transport input telnet
+          !
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n8
+    image_definition: null
+    label: SW2
+    node_definition: iosvl2
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -160
+    y: 160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+links:
+  - id: l0
+    n1: n6
+    n2: n7
+    i1: i2
+    i2: i4
+    conditioning: {}
+    label: CE2-GigabitEthernet0/1<->SW1-GigabitEthernet0/3
+  - id: l1
+    n1: n6
+    n2: n8
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: CE2-GigabitEthernet0/2<->SW2-GigabitEthernet0/2
+  - id: l2
+    n1: n5
+    n2: n8
+    i1: i2
+    i2: i4
+    conditioning: {}
+    label: CE1-GigabitEthernet0/1<->SW2-GigabitEthernet0/3
+  - id: l3
+    n1: n7
+    n2: n8
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: SW1-GigabitEthernet0/0<->SW2-GigabitEthernet0/0
+  - id: l4
+    n1: n0
+    n2: n1
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: PE1-GigabitEthernet0/0/0/1<->PE2-GigabitEthernet0/0/0/1
+  - id: l5
+    n1: n0
+    n2: n2
+    i1: i4
+    i2: i2
+    conditioning: {}
+    label: PE1-GigabitEthernet0/0/0/2<->P1-GigabitEthernet0/0/0/0
+  - id: l6
+    n1: n1
+    n2: n2
+    i1: i4
+    i2: i3
+    conditioning: {}
+    label: PE2-GigabitEthernet0/0/0/2<->P1-GigabitEthernet0/0/0/1
+  - id: l7
+    n1: n0
+    n2: n3
+    i1: i5
+    i2: i2
+    conditioning: {}
+    label: PE1-GigabitEthernet0/0/0/3<->P2-GigabitEthernet0/0/0/0
+  - id: l8
+    n1: n1
+    n2: n3
+    i1: i5
+    i2: i3
+    conditioning: {}
+    label: PE2-GigabitEthernet0/0/0/3<->P2-GigabitEthernet0/0/0/1
+  - id: l9
+    n1: n2
+    n2: n3
+    i1: i4
+    i2: i4
+    conditioning: {}
+    label: P1-GigabitEthernet0/0/0/2<->P2-GigabitEthernet0/0/0/2
+  - id: l10
+    n1: n2
+    n2: n3
+    i1: i5
+    i2: i5
+    conditioning: {}
+    label: P1-GigabitEthernet0/0/0/3<->P2-GigabitEthernet0/0/0/3
+  - id: l11
+    n1: n2
+    n2: n4
+    i1: i6
+    i2: i2
+    conditioning: {}
+    label: P1-GigabitEthernet0/0/0/4<->RR-GigabitEthernet0/0/0/0
+  - id: l12
+    n1: n3
+    n2: n4
+    i1: i6
+    i2: i3
+    conditioning: {}
+    label: P2-GigabitEthernet0/0/0/4<->RR-GigabitEthernet0/0/0/1
+  - id: l13
+    n1: n5
+    n2: n7
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: CE1-GigabitEthernet0/2<->SW1-GigabitEthernet0/2
+  - id: l14
+    n1: n7
+    n2: n0
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: SW1-GigabitEthernet0/1<->PE1-GigabitEthernet0/0/0/0
+  - id: l15
+    n1: n8
+    n2: n1
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: SW2-GigabitEthernet0/1<->PE2-GigabitEthernet0/0/0/0
+lab:
+  description: ''
+  notes: ''
+  title: XRd SP Lab
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.2
